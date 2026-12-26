@@ -60,7 +60,7 @@ end
 --> [`poke`]
 local function tryPost(path: string, body: string): (boolean, string)
 	for _, port in { Uplink.DEFAULT_PORT, Uplink.COMPAT_PORT } do
-		local ok, response = pcall(HttpService.PostAsync, HttpService, `http://127.0.0.1:{port}{path}`, body, Enum.HttpContentType.ApplicationJson)
+		local ok, response = pcall(HttpService.PostAsync, HttpService, `http://localhost:{port}{path}`, body, Enum.HttpContentType.ApplicationJson)
 		if ok then
 			return true, response :: string
 		end
@@ -109,7 +109,7 @@ end
 
 --> [`health`]
 function Uplink.health(port: number): (boolean, any)
-	local ok, response = pcall(HttpService.GetAsync, HttpService, `http://127.0.0.1:{port}/health`)
+	local ok, response = pcall(HttpService.GetAsync, HttpService, `http://localhost:{port}/health`)
 	if not ok then
 		return false, nil
 	end
@@ -122,7 +122,7 @@ end
 
 --> [`status`]
 function Uplink.status(port: number): (boolean, any)
-	local ok, response = pcall(HttpService.GetAsync, HttpService, `http://127.0.0.1:{port}/status`)
+	local ok, response = pcall(HttpService.GetAsync, HttpService, `http://localhost:{port}/status`)
 	if not ok then
 		return false, nil
 	end

@@ -75,7 +75,7 @@ function Cookie.importCookie(port: number, rawCookie: string): (boolean, CookieU
 	clean = ""
 
 	local sent, response = pcall(function()
-		return HttpService:PostAsync(`http://127.0.0.1:{port}/cookie`, payload, Enum.HttpContentType.ApplicationJson)
+		return HttpService:PostAsync(`http://localhost:{port}/cookie`, payload, Enum.HttpContentType.ApplicationJson)
 	end)
 	if not sent then
 		return false, nil

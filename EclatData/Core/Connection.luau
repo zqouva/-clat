@@ -17,11 +17,11 @@ export type Connection = {
 }
 
 local function get(port: number): string
-	return HttpService:GetAsync(`http://127.0.0.1:{port}/`)
+	return HttpService:GetAsync(`http://localhost:{port}/`)
 end
 
 local function post(port: number, path: string, data: string): string
-	return HttpService:PostAsync(`http://127.0.0.1:{port}{path}`, data, Enum.HttpContentType.ApplicationJson)
+	return HttpService:PostAsync(`http://localhost:{port}{path}`, data, Enum.HttpContentType.ApplicationJson)
 end
 
 local function checkConnectionStatus(self: Connection)
