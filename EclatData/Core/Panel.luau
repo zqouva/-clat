@@ -652,12 +652,18 @@ function Panel.open(plugin: Plugin): Handle
 		end
 		local port = portNumber()
 		status(`Connecting to :{port}...`)
-		local fresh: Connection.Connection? = Uplink.connect(port)
+		local fresh: Connection.Connection?, _, actualPort: number?, err: string? = Uplink.connect(port)
 		if fresh then
 			sharedLink = fresh
-			status(`Engine on :{port}.`)
+			status(`Engine on :{actualPort or port}.`)
 			return sharedLink
 		end
+		local reason = tostring(err or "no answer")
+		if #reason > 110 then
+			reason = string.sub(reason, 1, 110)
+		end
+		warn(`[Éclat] uplink failed on :{port}: {reason}`)
+		status(`Engine offline — start it first. (:{port}: {reason})`)
 		return nil
 	end
 
@@ -692,7 +698,6 @@ function Panel.open(plugin: Plugin): Handle
 		end
 		local live = ensureLink()
 		if not live then
-			status("Engine is offline. Start it first.")
 			return
 		end
 		local job: Reupload.Job = {

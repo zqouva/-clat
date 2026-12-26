@@ -31,19 +31,25 @@ export type StreamAnswer = {
 }
 
 --> [`connect`]
-function Uplink.connect(port: number?): (any, string?, number?)
-	local first = port or Uplink.DEFAULT_PORT
-	local link, seed = Connection.new(first)
-	if link then
-		return link, seed, first
-	end
-	if port == nil then
-		local fallback, fallbackSeed = Connection.new(Uplink.COMPAT_PORT)
-		if fallback then
-			return fallback, fallbackSeed, Uplink.COMPAT_PORT
+function Uplink.connect(port: number?): (any, string?, number?, string?)
+	local candidates: { number } = {}
+	local function add(p: number?)
+		if p ~= nil and table.find(candidates, p) == nil then
+			table.insert(candidates, p)
 		end
 	end
-	return nil, nil, nil
+	add(port)
+	add(Uplink.DEFAULT_PORT)
+	add(Uplink.COMPAT_PORT)
+	local lastErr: string? = nil
+	for _, p in candidates do
+		local link, seed, err = Connection.new(p)
+		if link then
+			return link, seed, p
+		end
+		lastErr = err
+	end
+	return nil, nil, nil, lastErr
 end
 
 --> [`reupload`]

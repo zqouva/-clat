@@ -2,7 +2,7 @@
 	<Meta name="ExplicitAutoJoints">true</Meta>
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Folder" referent="RBX299c40014b87a4f7">
+	<Item class="Folder" referent="RBXde88748fb9f3a267">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -11,7 +11,7 @@
 			<int64 name="SourceAssetId">-1</int64>
 			<BinaryString name="Tags"></BinaryString>
 		</Properties>
-		<Item class="Script" referent="RBX5d1981e48b99bd09">
+		<Item class="Script" referent="RBX874b8c084d763bd9">
 			<Properties>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -35,7 +35,7 @@
 				<BinaryString name="Tags"></BinaryString>
 			</Properties>
 		</Item>
-		<Item class="ModuleScript" referent="RBXb0d3ffc0a364c4e5">
+		<Item class="ModuleScript" referent="RBX0e56f5eca1bfd8f4">
 			<Properties>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -62,7 +62,7 @@
 				<int64 name="SourceAssetId">-1</int64>
 				<BinaryString name="Tags"></BinaryString>
 			</Properties>
-			<Item class="Folder" referent="RBX2ef16e8d2710730d">
+			<Item class="Folder" referent="RBX8e15d505e05d613d">
 				<Properties>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -71,7 +71,7 @@
 					<int64 name="SourceAssetId">-1</int64>
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX1bd62d20f5da6c74">
+				<Item class="ModuleScript" referent="RBX2073f6e7648234d6">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -175,7 +175,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXc22d42e2e72afe73">
+				<Item class="ModuleScript" referent="RBX76a80c7dccdaca33">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -243,10 +243,10 @@
 							table.clear(self :: any)
 						end
 
-						function Connection.new(port: number): (Connection?, string?)
+						function Connection.new(port: number): (Connection?, string?, string?)
 							local connected, data = pcall(get, port)
 							if not connected then
-								return nil, nil
+								return nil, nil, tostring(data)
 							end
 
 							local self: Connection = {
@@ -261,9 +261,9 @@
 
 							local text = data :: string
 							if text == "" or text == "null\n" then
-								return self, nil
+								return self, nil, nil
 							end
-							return self, text
+							return self, text, nil
 						end
 
 						return table.freeze(Connection)
@@ -272,7 +272,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0380e410ab2b38dc">
+				<Item class="ModuleScript" referent="RBXef86bde449ed6411">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -469,7 +469,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX9e801637308b5d82">
+				<Item class="ModuleScript" referent="RBX77920e1bff0dd815">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -984,7 +984,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXfe4fa159564d203e">
+				<Item class="ModuleScript" referent="RBX600e5780947d60ed">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1085,7 +1085,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX6d284a75b066baa4">
+				<Item class="ModuleScript" referent="RBX2b027adb395ac6b8">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1474,7 +1474,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX193c7656b77d4bfe">
+				<Item class="ModuleScript" referent="RBX45b502e2fa1a7b59">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1516,7 +1516,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX06cead08381ce992">
+				<Item class="ModuleScript" referent="RBX5b6851666dd1d9fe">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1579,7 +1579,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX77c7c564de489106">
+				<Item class="ModuleScript" referent="RBXb05559c9be564351">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1712,7 +1712,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXc07b3d37ba515331">
+				<Item class="ModuleScript" referent="RBXbdc2fbf6a45683a3">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1748,7 +1748,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX53c4dbab11280a29">
+				<Item class="ModuleScript" referent="RBX90145ceae047f0cf">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -2201,7 +2201,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX848e797a37018080">
+				<Item class="ModuleScript" referent="RBX36125581e5e4be57">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -2861,12 +2861,18 @@
 								end
 								local port = portNumber()
 								status(`Connecting to :{port}...`)
-								local fresh: Connection.Connection? = Uplink.connect(port)
+								local fresh: Connection.Connection?, _, actualPort: number?, err: string? = Uplink.connect(port)
 								if fresh then
 									sharedLink = fresh
-									status(`Engine on :{port}.`)
+									status(`Engine on :{actualPort or port}.`)
 									return sharedLink
 								end
+								local reason = tostring(err or "no answer")
+								if #reason &gt; 110 then
+									reason = string.sub(reason, 1, 110)
+								end
+								warn(`[Éclat] uplink failed on :{port}: {reason}`)
+								status(`Engine offline — start it first. (:{port}: {reason})`)
 								return nil
 							end
 
@@ -2901,7 +2907,6 @@
 								end
 								local live = ensureLink()
 								if not live then
-									status("Engine is offline. Start it first.")
 									return
 								end
 								local job: Reupload.Job = {
@@ -3582,7 +3587,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX77e398dce3d4a313">
+				<Item class="ModuleScript" referent="RBXe266022bd1543177">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3606,7 +3611,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX2f06d7c35da2a8f8">
+				<Item class="ModuleScript" referent="RBX357ad672a5846ccf">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3788,7 +3793,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX8cd4f755adacd2c9">
+				<Item class="ModuleScript" referent="RBXf4be6135f54f4fef">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4135,7 +4140,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXbe640a4b6777f8a2">
+				<Item class="ModuleScript" referent="RBX5c29db9b84d3a7a4">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4277,7 +4282,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX282ecce66452768d">
+				<Item class="ModuleScript" referent="RBXa68f57f3243dc96b">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4423,7 +4428,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXb3f56fa2b831d4e5">
+				<Item class="ModuleScript" referent="RBX983b73bfd950b71e">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4451,7 +4456,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXcbeb818a1a259843">
+				<Item class="ModuleScript" referent="RBX5c545765d27a1ee2">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5278,7 +5283,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX6dd66852f3a36c3e">
+				<Item class="ModuleScript" referent="RBX250c97a36dfb906a">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5317,19 +5322,25 @@
 						}
 
 						--&gt; [`connect`]
-						function Uplink.connect(port: number?): (any, string?, number?)
-							local first = port or Uplink.DEFAULT_PORT
-							local link, seed = Connection.new(first)
-							if link then
-								return link, seed, first
-							end
-							if port == nil then
-								local fallback, fallbackSeed = Connection.new(Uplink.COMPAT_PORT)
-								if fallback then
-									return fallback, fallbackSeed, Uplink.COMPAT_PORT
+						function Uplink.connect(port: number?): (any, string?, number?, string?)
+							local candidates: { number } = {}
+							local function add(p: number?)
+								if p ~= nil and table.find(candidates, p) == nil then
+									table.insert(candidates, p)
 								end
 							end
-							return nil, nil, nil
+							add(port)
+							add(Uplink.DEFAULT_PORT)
+							add(Uplink.COMPAT_PORT)
+							local lastErr: string? = nil
+							for _, p in candidates do
+								local link, seed, err = Connection.new(p)
+								if link then
+									return link, seed, p
+								end
+								lastErr = err
+							end
+							return nil, nil, nil, lastErr
 						end
 
 						--&gt; [`reupload`]
@@ -5419,7 +5430,7 @@
 						<BinaryString name="Tags"></BinaryString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXc78f6629e5f3fff0">
+				<Item class="ModuleScript" referent="RBXb492bba31f67d27f">
 					<Properties>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>

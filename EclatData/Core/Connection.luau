@@ -60,10 +60,10 @@ local function Destroy(self: Connection)
 	table.clear(self :: any)
 end
 
-function Connection.new(port: number): (Connection?, string?)
+function Connection.new(port: number): (Connection?, string?, string?)
 	local connected, data = pcall(get, port)
 	if not connected then
-		return nil, nil
+		return nil, nil, tostring(data)
 	end
 
 	local self: Connection = {
@@ -78,9 +78,9 @@ function Connection.new(port: number): (Connection?, string?)
 
 	local text = data :: string
 	if text == "" or text == "null\n" then
-		return self, nil
+		return self, nil, nil
 	end
-	return self, text
+	return self, text, nil
 end
 
 return table.freeze(Connection)

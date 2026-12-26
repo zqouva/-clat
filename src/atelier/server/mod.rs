@@ -1,4 +1,5 @@
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -39,28 +40,29 @@ pub async fn serve(engine: Arc<Engine>, headless: bool) -> Result<(), String> {
         .with_state(engine)
         .layer(DefaultBodyLimit::disable());
 
-    let primary = tokio::net::TcpListener::bind(("127.0.0.1", PRIMARY_PORT))
-        .await
-        .map_err(|e| format!("[éclat/server] cannot bind :{PRIMARY_PORT}: {e}"))?;
-    banner::stage("uplink", format!("listening on 127.0.0.1:{PRIMARY_PORT}"));
-    let compat = match tokio::net::TcpListener::bind(("127.0.0.1", COMPAT_PORT)).await {
-        Ok(listener) => {
-            banner::stage("uplink", format!("compat port on 127.0.0.1:{COMPAT_PORT} (old plugins)"));
-            Some(listener)
-        }
-        Err(e) => {
-            banner::warn(format!("compat port :{COMPAT_PORT} is busy ({e}) — continuing on :{PRIMARY_PORT}"));
-            None
-        }
-    };
+    let primary = tokio::net::TcpListener::bind(("127.0.0.1", PRIMARY_PORT)).await;
+    match &primary {
+        Ok(_) => banner::stage("uplink", format!("listening on 127.0.0.1:{PRIMARY_PORT}")),
+        Err(e) => banner::warn(format!(":{PRIMARY_PORT} is busy ({e}) — compat port only")),
+    }
+    let compat = tokio::net::TcpListener::bind(("127.0.0.1", COMPAT_PORT)).await;
+    match &compat {
+        Ok(_) => banner::stage("uplink", format!("compat port on 127.0.0.1:{COMPAT_PORT} (old plugins)")),
+        Err(e) => banner::warn(format!("compat port :{COMPAT_PORT} is busy ({e})")),
+    }
+    if primary.is_err() && compat.is_err() {
+        return Err(format!(
+            "[éclat/server] cannot bind :{PRIMARY_PORT} or :{COMPAT_PORT} — close whatever is using them, then run again"
+        ));
+    }
     println!();
     banner::ok("eclat online. waiting for studio.");
     if !headless {
-        open_console(PRIMARY_PORT);
+        open_console(if primary.is_ok() { PRIMARY_PORT } else { COMPAT_PORT });
     }
 
-    match compat {
-        Some(compat) => {
+    match (primary, compat) {
+        (Ok(primary), Ok(compat)) => {
             let first = axum::serve(primary, app.clone()).with_graceful_shutdown(shutdown_signal());
             let second = axum::serve(compat, app).with_graceful_shutdown(shutdown_signal());
             tokio::select! {
@@ -68,10 +70,15 @@ pub async fn serve(engine: Arc<Engine>, headless: bool) -> Result<(), String> {
                 result = async move { second.await } => report(result, COMPAT_PORT),
             }
         }
-        None => {
+        (Ok(primary), Err(_)) => {
             let result = axum::serve(primary, app).with_graceful_shutdown(shutdown_signal()).await;
             report(result, PRIMARY_PORT)
         }
+        (Err(_), Ok(compat)) => {
+            let result = axum::serve(compat, app).with_graceful_shutdown(shutdown_signal()).await;
+            report(result, COMPAT_PORT)
+        }
+        (Err(_), Err(_)) => Err("[éclat/server] no port bound".to_owned()),
     }
 }
 
@@ -105,7 +112,12 @@ async fn shutdown_signal() {
 }
 
 // --> [`poll`]
+static STUDIO_SEEN: AtomicBool = AtomicBool::new(false);
+
 async fn poll(State(engine): State<Arc<Engine>>) -> Response {
+    if !STUDIO_SEEN.swap(true, Ordering::Relaxed) {
+        banner::stage("uplink", "studio connected");
+    }
     let items = engine.queue.drain().await;
     if !items.is_empty() {
         return Json(items).into_response();
